@@ -1,5 +1,6 @@
 package com.example.RabbitMQRevise.producer;
 
+import com.example.RabbitMQRevise.dto.StudentDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,9 +18,9 @@ public class StudentProducer {
 
     private final RabbitTemplate rabbitTemplate;
 
-    public void sendMessage(String message){
-        System.out.println(message+" message");
-        rabbitTemplate.convertAndSend(exchange,routingKey,message);
+    public void sendMessage(StudentDTO studentDTO){
+        System.out.println(studentDTO+" studentDTO");
+        rabbitTemplate.convertAndSend(exchange,routingKey,studentDTO);
     }
 
 
